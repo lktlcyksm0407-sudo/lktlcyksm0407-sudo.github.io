@@ -1,0 +1,195 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>동아시아·평화 노트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+:root{
+  --band:#1C2747; --band-ink:#FFFFFF; --band-soft:rgba(255,255,255,.14);
+  --bg:#F2F4F9; --surface:#FFFFFF; --ink:#16203A; --muted:#6A7389; --line:#E1E5EE;
+  --o:#2563EB; --o-soft:#E6EEFF; --x:#E0453A; --x-soft:#FDEBEA; --gold:#F5B731;
+  --display:"Black Han Sans","Noto Sans KR",sans-serif;
+  --sans:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --shadow:0 10px 30px rgba(22,32,58,.10),0 2px 6px rgba(22,32,58,.06);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --band:#141B30; --band-soft:rgba(255,255,255,.10);
+  --bg:#0E1322; --surface:#1A2238; --ink:#EEF1F8; --muted:#9AA3B8; --line:#2A3350;
+  --o:#6E9BFF; --o-soft:#1D2B52; --x:#FF7A70; --x-soft:#45201F; --gold:#F5C451;
+  --shadow:0 10px 30px rgba(0,0,0,.35); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --band:#141B30; --band-soft:rgba(255,255,255,.10);
+  --bg:#0E1322; --surface:#1A2238; --ink:#EEF1F8; --muted:#9AA3B8; --line:#2A3350;
+  --o:#6E9BFF; --o-soft:#1D2B52; --x:#FF7A70; --x-soft:#45201F; --gold:#F5C451;
+  --shadow:0 10px 30px rgba(0,0,0,.35); color-scheme:dark}
+html,body{min-height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-tap-highlight-color:transparent;letter-spacing:-.01em}
+:root{padding-bottom:env(safe-area-inset-bottom,0px)}
+[hidden]{display:none!important}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--band)}
+.band{background:var(--band);color:var(--band-ink);padding-bottom:64px}
+.wrap{max-width:620px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));box-sizing:border-box}
+.band .wrap{padding-block:18px 0;display:flex;flex-direction:column;gap:16px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:12px;min-width:0}
+.badge{flex:0 0 auto;width:48px;height:48px;border-radius:14px;background:var(--surface);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:17px;line-height:1;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.badge b{color:var(--o);font-weight:400}.badge i{color:var(--x);font-style:normal}
+.logo small{display:block;font-size:12px;opacity:.75;font-weight:500;letter-spacing:.02em}
+.logo h1{margin:2px 0 0;font-family:var(--display);font-weight:400;font-size:clamp(19px,5.4vw,24px);white-space:nowrap;letter-spacing:0;line-height:1.15}
+.score{flex:0 0 auto;text-align:center;background:var(--band-soft);border-radius:14px;padding:8px 12px;min-width:64px;font-variant-numeric:tabular-nums}
+.score span{display:block;font-size:11px;opacity:.8}
+.score strong{display:block;font-size:20px;font-weight:900;line-height:1.2}
+.controls{display:flex;gap:8px;flex-wrap:wrap}
+select,.chip{font:inherit;font-size:14px;font-weight:500;color:var(--band-ink);background:var(--band-soft);border:1px solid transparent;border-radius:999px;padding:9px 14px;min-height:40px;-webkit-appearance:none;appearance:none}
+select{flex:1 1 150px;min-width:0;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px;background-repeat:no-repeat}
+select option{color:#16203A;background:#fff}
+.chip{cursor:pointer;flex:0 0 auto}
+.chip[aria-pressed="true"]{background:var(--gold);color:#1C2747}
+.progress{height:6px;background:var(--band-soft);border-radius:6px;overflow:hidden}
+.progress span{display:block;height:100%;background:var(--gold);width:0;border-radius:6px;transition:width .3s}
+main.wrap{margin-top:-48px;display:flex;flex-direction:column;gap:16px;padding-block:0 24px}
+.card{background:var(--surface);border-radius:24px;padding:24px 22px 22px;display:flex;flex-direction:column;gap:16px;min-height:280px;box-shadow:var(--shadow)}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.no{font-family:var(--display);font-size:22px;color:var(--ink);letter-spacing:0}
+.no em{font-style:normal;font-size:13px;font-family:var(--sans);font-weight:700;color:var(--muted);margin-left:4px}
+.tag{background:var(--bg);border-radius:999px;padding:5px 11px;font-weight:500;font-size:12px;max-width:60%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.q{font-size:clamp(19px,5.1vw,22px);font-weight:500;line-height:1.7;margin:0;word-break:keep-all;overflow-wrap:anywhere}
+.result{margin-top:auto;border-radius:18px;padding:16px;display:flex;gap:14px;align-items:flex-start;animation:pop .28s ease-out}
+.result[data-k="O"]{background:var(--o-soft)} .result[data-k="X"]{background:var(--x-soft)}
+@keyframes pop{from{transform:translateY(8px);opacity:.4}to{transform:none;opacity:1}}
+.mark{flex:0 0 auto;width:52px;height:52px;display:grid;place-items:center;font-family:var(--display);font-size:30px;border-radius:50%;color:#fff;animation:stamp .35s cubic-bezier(.3,1.6,.5,1)}
+.result[data-k="O"] .mark{background:var(--o)} .result[data-k="X"] .mark{background:var(--x)}
+@keyframes stamp{from{transform:scale(.4) rotate(-20deg)}to{transform:none}}
+.verdict{font-weight:900;font-size:16px;margin:3px 0 6px}
+.verdict.ok{color:var(--o)} .verdict.no{color:var(--x)}
+.exp{font-size:15.5px;line-height:1.7;margin:0;word-break:keep-all;overflow-wrap:anywhere}
+.pad{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pad button{font-family:var(--display);font-size:52px;line-height:1;cursor:pointer;border:none;border-radius:24px;min-height:104px;color:#fff;box-shadow:var(--shadow);transition:transform .1s}
+#bO{background:var(--o)} #bX{background:var(--x)}
+.pad button:active{transform:scale(.96)}
+.next{width:100%;font:inherit;font-size:18px;font-weight:700;cursor:pointer;border:none;border-radius:20px;min-height:66px;background:var(--band);color:#fff;box-shadow:var(--shadow)}
+:root[data-theme="dark"] .next{background:var(--gold);color:#1C2747}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .next{background:var(--gold);color:#1C2747}}
+.nav{display:flex;justify-content:space-between;gap:10px}
+.nav button{font:inherit;font-size:14px;font-weight:500;background:none;border:none;color:var(--muted);padding:8px 4px;cursor:pointer}
+.nav button:disabled{opacity:.35}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.done{text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;flex:1}
+.done .big{font-family:var(--display);font-size:54px;font-variant-numeric:tabular-nums}
+.done p{margin:0;color:var(--muted)}
+.done .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.done .chip{background:var(--band);color:#fff}
+footer{font-size:12px;color:var(--muted);text-align:center}
+.gate{position:fixed;inset:0;background:var(--band);display:flex;align-items:center;justify-content:center;z-index:20;padding:24px}
+.gate form{background:var(--surface);color:var(--ink);border-radius:24px;padding:30px 24px;width:100%;max-width:360px;display:flex;flex-direction:column;gap:14px;box-sizing:border-box;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.gate .badge{width:56px;height:56px;font-size:24px;background:var(--bg);box-shadow:none}
+.gate h2{margin:0;font-family:var(--display);font-weight:400;font-size:24px}
+.gate p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+.gate input{font:inherit;font-size:18px;padding:14px 16px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}
+.gate input:focus{border-color:var(--o);outline:none}
+.gate button{font:inherit;font-size:17px;font-weight:700;padding:15px;border-radius:14px;border:none;background:var(--o);color:#fff;cursor:pointer}
+.gate .err{color:var(--x);font-size:13px;min-height:1em}
+.sh{margin:6px 0 0;font-size:15.5px;font-weight:900;color:var(--ink);background:var(--surface);border-left:5px solid var(--gold);border-radius:12px;padding:9px 14px;box-shadow:var(--shadow)}
+.it{background:var(--surface);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow);font-size:16px;line-height:2.05;word-break:keep-all;overflow-wrap:anywhere}
+.it.dn{opacity:.6}
+.it p{margin:2px 0}.it img{display:block;max-width:100%;max-height:260px;margin:4px auto 6px;border-radius:8px}
+.ih{display:flex;justify-content:space-between;align-items:center;line-height:1.3;margin-bottom:4px}
+.nn{font-family:var(--display);font-size:18px;color:var(--muted)}
+.chk{font:inherit;font-size:12.5px;border:1.5px solid var(--line);background:none;color:var(--muted);border-radius:999px;padding:4px 10px;cursor:pointer}
+.chk[aria-pressed="true"]{background:var(--o);border-color:var(--o);color:#fff}
+.bl{font:inherit;font-weight:700;display:inline-block;vertical-align:baseline;border:none;border-bottom:2.5px solid var(--o);background:var(--o-soft);border-radius:6px 6px 0 0;padding:0 6px;margin:0 2px;line-height:1.5;cursor:pointer;color:transparent;min-height:1.5em}
+.bl span{visibility:hidden}.bl.open{color:var(--x);background:var(--x-soft);border-bottom-color:var(--x)}.bl.open span{visibility:visible}
+.pick{white-space:normal}.pick i{font-style:normal;color:var(--muted);margin:0 2px}
+.op{font:inherit;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:0 7px;line-height:1.55;cursor:pointer;margin:0 1px}
+.op.right{background:var(--o);border-color:var(--o);color:#fff;font-weight:700}.op.bad{background:var(--x);border-color:var(--x);color:#fff}
+.empty{text-align:center;color:var(--muted);padding:30px 10px;line-height:1.8;background:var(--surface);border-radius:18px}
+.tip{font-size:12.5px;opacity:.85;margin:0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<div class="gate" id="gate"><form id="gf"><div class="badge" aria-hidden="true"><b>암</b><i>기</i></div><h2>동아시아·평화 노트</h2><p>이경태T 수강생 전용이에요.<br>선생님께 받은 입장 코드를 입력하세요.</p><input id="gc" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="latin" placeholder="입장 코드" aria-label="입장 코드"><div class="err" id="ge"></div><button type="button" id="gb">입장하기</button></form></div>
+<div class="band"><div class="wrap">
+  <div class="top">
+    <div class="logo"><div class="badge" aria-hidden="true"><b>암</b><i>기</i></div><div><small>이경태T · 중학교 역사② Ⅴ-3·Ⅵ-2</small><h1>동아시아·평화 노트</h1></div></div>
+    <div class="score" id="score"></div>
+  </div>
+  <div class="controls">
+    <select id="sec" aria-label="단원 선택"></select>
+    <button class="chip" id="all" aria-pressed="false">정답 모두 보기</button>
+    <button class="chip" id="hide" aria-pressed="false">외운 문장 숨기기</button>
+  </div>
+  <div class="progress"><span id="bar"></span></div><p class="tip">빈칸을 누르면 정답이 보여요 · ( A / B )는 맞는 쪽을 눌러 보세요</p>
+</div></div>
+<main class="wrap">
+  <section id="list" style="display:flex;flex-direction:column;gap:12px"></section>
+  <div class="nav"><span></span><button id="reset">기록 초기화</button></div>
+  <footer>중학교 역사 내신 대비 · 한터&amp;SNT</footer>
+</main>
+<script>
+const DATA = [{"h": "동아시아의 국민 국가 건설 운동", "s": "청이 아편 전쟁으로 개항하다", "t": "18세기 중반 이후 청은 서양 상인에게 {광저우} 한 곳을 개방하고, 정부의 허가를 받은 상인인 {공행}을 통한 무역만을 허용하였다."}, {"h": "동아시아의 국민 국가 건설 운동", "s": "청이 아편 전쟁으로 개항하다", "t": "영국은 청과의 무역에서 생긴 {적자}를 해결하기 위해 {인도}에서 재배한 {아편}을 청에 밀수출하였다."}, {"h": "동아시아의 국민 국가 건설 운동", "s": "청이 아편 전쟁으로 개항하다", "img": "f01", "lines": ["초기 무역: 청 → 영국 ( {차·비단·도자기} ), 영국 → 청 ( {은} )", "삼각 무역: 인도 → 청 ( {아편} ), 청의 은이 {유출*/유입}", "▲ 청과 영국 간의 무역 변화"]}, {"h": "동아시아의 국민 국가 건설 운동", "s": "청이 아편 전쟁으로 개항하다", "t": "은이 해외로 유출되며 은의 가격이 {올라*/내려} 은으로 세금을 납부하던 {농민}들의 부담이 커졌다."}, {"h": "동아시아의 국민 국가 건설 운동", "s": "청이 아편 전쟁으로 개항하다", "t": "아편으로 인한 사회 문제가 심각해지자 청 정부는 {임칙서}를 광저우로 파견하여 아편을 몰수하였다."}, {"h": "동아시아의 국민 국가 건설 운동", "s": "청이 아편 전쟁으로 개항하다", "t": "영국은 이를 빌미로 {제1차 아편 전쟁}을 일으켰다({1840})."}, {"h": "동아시아의 국민 국가 건설 운동", "s": "청이 아편 전쟁으로 개항하다", "t": "영국에 패배한 청은 불평등 조약인 {난징 조약}을 체결하여 {상하이} 등의 항구를 개항하고 {공행}을 통한 무역을 폐지하였다."}, {"h": "동아시아의 국민 국가 건설 운동", "s": "청이 아편 전쟁으로 개항하다", "t": "영국은 {애로호} 사건을 빌미로 {프랑스*/러시아}와 연합하여 제2차 아편 전쟁을 일으켰다({1856})."}, {"h": "동아시아의 국민 국가 건설 운동", "s": "청이 아편 전쟁으로 개항하다", "t": "이후 청은 {톈진} 조약과 {베이징} 조약을 체결하여 항구를 추가로 개항하였고, 외국 {공사}의 베이징 주재와 {크리스트교} 포교를 허용하였다."}, {"h": "동아시아의 국민 국가 건설 운동", "s": "청이 아편 전쟁으로 개항하다", "t": "영국과 중국 사이를 중재했던 {러시아}는 {연해주}를 할양받았다."}, {"h": "동아시아의 국민 국가 건설 운동", "s": "청이 아편 전쟁으로 개항하다", "img": "f02", "lines": ["{난징} 조약에 따른 개항장", "{톈진·베이징} 조약에 따른 개항장", "▲ 아편 전쟁의 전개"]}, {"h": "동아시아의 국민 국가 건설 운동", "s": "청이 근대화를 위해 노력하다", "t": "아편 전쟁을 계기로 청 왕조의 권위가 떨어지고, {배상금}을 지불하기 위해 세금을 늘리면서 백성들의 생활이 어려워졌다."}, {"h": "동아시아의 국민 국가 건설 운동", "s": "청이 근대화를 위해 노력하다", "t": "{홍수전}은 청 왕조를 {타도*/지지}하고 평등한 세상을 만들 것을 주장하며 {태평천국} 운동을 일으켰다({1851})."}, {"h": "동아시아의 국민 국가 건설 운동", "s": "청이 근대화를 위해 노력하다", "t": "태평천국 운동은 토지의 {균등 분배}와 {남녀평등}을 내세웠으나 {한인 관료}가 조직한 의용군과 외국 군대에 의해 진압되었다."}, {"h": "동아시아의 국민 국가 건설 운동", "s": "청이 근대화를 위해 노력하다", "t": "{증국번}, {이홍장} 등 한인 관료들의 주도로 중국의 전통과 가치는 지키면서 서양의 {기술}을 도입하자는 {양무}운동이 추진되었다({1861})."}, {"h": "동아시아의 국민 국가 건설 운동", "s": "청이 근대화를 위해 노력하다", "t": "청은 {군수 공장}을 세우고 {서양식 군대}를 양성하였으며, 외국에 {유학생}을 파견하고 근대적 기업을 육성하였다."}, {"h": "동아시아의 국민 국가 건설 운동", "s": "청이 근대화를 위해 노력하다", "t": "양무운동은 정부의 체계적인 지원 없이 {지방*/중앙}에서 개별적으로 추진되었고, 결국 {청일 전쟁}에서 청이 패배하면서 한계를 드러냈다."}, {"h": "동아시아의 국민 국가 건설 운동", "s": "청이 근대화를 위해 노력하다", "img": "f03", "lines": ["{이홍장}이 난징에 세운 근대식 {군수} 공장", "▲ 금릉 기기국"]}, {"h": "동아시아의 국민 국가 건설 운동", "s": "청이 근대화를 위해 노력하다", "t": "청일 전쟁 이후 일본의 {메이지 유신}을 본보기로 삼아 {변법자강} 운동이 전개되었다({1898})."}, {"h": "동아시아의 국민 국가 건설 운동", "s": "청이 근대화를 위해 노력하다", "t": "{캉유웨이}와 {량치차오}를 비롯한 지식인들은 {의회}를 설립하고 {입헌 군주제}를 도입하고자 하였다."}, {"h": "동아시아의 국민 국가 건설 운동", "s": "청이 근대화를 위해 노력하다", "t": "변법자강 운동은 {보수파}의 반발로 {100}여 일 만에 중단되었다."}, {"h": "동아시아의 국민 국가 건설 운동", "s": "청이 근대화를 위해 노력하다", "img": "f04", "lines": ["이홍장: 중국의 제도 유지 + 서양의 {기술*/제도}만 수용", "캉유웨이: {의회} 제도와 {헌법} 등 서양의 정치·제도까지 수용", "▲ 이홍장과 캉유웨이"]}, {"h": "동아시아의 국민 국가 건설 운동", "s": "청이 근대화를 위해 노력하다", "t": "민중을 중심으로 청 왕조를 {도와*/타도하여} 제국주의 열강의 침략에 저항하자는 {의화단} 운동이 일어났다({1899}). → 구호: {부청멸양}"}, {"h": "동아시아의 국민 국가 건설 운동", "s": "청이 근대화를 위해 노력하다", "t": "의화단은 {교회}와 {철도}를 파괴하고 외국 공관을 습격하였으나 {8}개국 연합군에 의해 진압되었다."}, {"h": "동아시아의 국민 국가 건설 운동", "s": "청이 근대화를 위해 노력하다", "t": "이후 {신축} 조약이 체결되어 외국 {군대}가 베이징에 주둔하는 것이 허용되었다."}, {"h": "동아시아의 국민 국가 건설 운동", "s": "중화민국이 수립되다", "t": "의화단 운동이 실패한 후 청 정부는 {헌법}을 제정하는 등 {신정} 개혁을 추진하였다."}, {"h": "동아시아의 국민 국가 건설 운동", "s": "중화민국이 수립되다", "t": "{쑨원}은 {중국 동맹회}를 조직하고 {삼민주의}를 내세우며 혁명 운동을 주도하였다."}, {"h": "동아시아의 국민 국가 건설 운동", "s": "중화민국이 수립되다", "t": "삼민주의: {민족}(청을 몰아냄), {민권}(공화국을 세워 백성의 권리를 높임), {민생}(토지 제도 개혁) → 쑨원이 『{민보}』 발간사에서 주장({1905})"}, {"h": "동아시아의 국민 국가 건설 운동", "s": "중화민국이 수립되다", "t": "청 정부가 재정난을 해결하기 위해 민간 {철도}의 {국유화}를 시도하자 저항이 확산되었다."}, {"h": "동아시아의 국민 국가 건설 운동", "s": "중화민국이 수립되다", "t": "{우창}에서 무장 봉기가 일어나자 각 성이 청으로부터 독립을 선언하였다({신해혁명}, {1911})."}, {"h": "동아시아의 국민 국가 건설 운동", "s": "중화민국이 수립되다", "t": "혁명 세력은 {쑨원}을 임시 대총통으로 선출하고 {중화민국}을 수립하였다({1912})."}, {"h": "동아시아의 국민 국가 건설 운동", "s": "중화민국이 수립되다", "t": "혁명 세력은 「{중화민국 임시 약법}」을 제정하여 {공화국} 체제를 갖추었다."}, {"h": "동아시아의 국민 국가 건설 운동", "s": "중화민국이 수립되다", "t": "{위안스카이}는 혁명군과 협상하고 황제를 퇴위시킨 뒤 임시 대총통으로 취임하였다."}, {"h": "동아시아의 국민 국가 건설 운동", "s": "중화민국이 수립되다", "t": "위안스카이는 {의회}를 해산하고 황제에 오르려 하였으나 실패하였고, 그가 병사한 이후 {군벌} 세력이 중국을 나누어 지배하였다."}, {"h": "동아시아의 국민 국가 건설 운동", "s": "중화민국이 수립되다", "img": "f05", "lines": ["{우창} 봉기(1911. 10.) → 중화민국 수립(1912. {1}.) → 청 황제 퇴위(1912. {2}.)", "▲ 신해혁명의 전개"]}, {"h": "동아시아의 국민 국가 건설 운동", "s": "일본이 개항하고 메이지 유신을 실시하다", "t": "미국의 {페리} 제독이 이끄는 함대는 무력 시위를 하며 일본에 개항을 요구하였다."}, {"h": "동아시아의 국민 국가 건설 운동", "s": "일본이 개항하고 메이지 유신을 실시하다", "t": "에도 막부는 {미일 화친 조약}({1854})을 맺어 개항하였고, 이후 {영사 재판권} 등을 인정하는 {미일 수호 통상 조약}({1858})을 체결하였다."}, {"h": "동아시아의 국민 국가 건설 운동", "s": "일본이 개항하고 메이지 유신을 실시하다", "t": "{하급 무사}들이 주도하여 {막부 타도} 운동을 전개한 결과, {천황}을 중심으로 하는 {메이지} 정부가 수립되었다({1868})."}, {"h": "동아시아의 국민 국가 건설 운동", "s": "일본이 개항하고 메이지 유신을 실시하다", "t": "메이지 정부는 {부국강병}을 목표로 근대적 개혁을 추진하였는데, 이를 {메이지 유신}이라고 한다."}, {"h": "동아시아의 국민 국가 건설 운동", "s": "일본이 개항하고 메이지 유신을 실시하다", "t": "다이묘가 다스리던 {번}을 폐지하고 {현}을 설치하여 중앙 집권 체제를 마련하였다({폐번치현})."}, {"h": "동아시아의 국민 국가 건설 운동", "s": "일본이 개항하고 메이지 유신을 실시하다", "t": "신분 차별을 없애고 {징병제}를 실시하였으며, {의무 교육} 제도를 마련하였다."}, {"h": "동아시아의 국민 국가 건설 운동", "s": "일본이 개항하고 메이지 유신을 실시하다", "img": "f06", "lines": ["불평등 {조약}을 개정하고 서양 문물을 받아들이기 위해 {미국}과 {유럽}에 파견", "▲ 이와쿠라 사절단"]}, {"h": "동아시아의 국민 국가 건설 운동", "s": "일본이 개항하고 메이지 유신을 실시하다", "t": "일부 지식인들은 헌법 제정과 의회 개설을 요구하는 {자유 민권} 운동을 전개하였다."}, {"h": "동아시아의 국민 국가 건설 운동", "s": "일본이 개항하고 메이지 유신을 실시하다", "t": "메이지 정부는 「{대일본 제국 헌법}」을 제정하고 {의회}를 개설하여 {입헌 군주제} 국가의 모습을 갖추었다."}, {"h": "동아시아의 국민 국가 건설 운동", "s": "일본이 개항하고 메이지 유신을 실시하다", "img": "f07", "lines": ["{서양식} 건축물과 {가스등}", "{인력거} 등 새로운 탈것, 서양식 옷차림", "▲ 메이지 시대의 도쿄 긴자 거리"]}, {"h": "동아시아의 국민 국가 건설 운동", "s": "일본이 제국주의의 길로 들어서다", "t": "메이지 정부는 무력 시위를 통해 {조선}을 개항하고, {류큐} 왕국을 강제로 병합하였다."}, {"h": "동아시아의 국민 국가 건설 운동", "s": "일본이 제국주의의 길로 들어서다", "t": "일본은 {청일} 전쟁에서 승리하고 {시모노세키} 조약을 체결하여 막대한 {배상금}과 {랴오둥반도}, {타이완}을 할양받았다."}, {"h": "동아시아의 국민 국가 건설 운동", "s": "일본이 제국주의의 길로 들어서다", "t": "{러시아}가 {프랑스}, {독일}과 함께 압력을 행사하자 일본은 랴오둥반도를 청에 돌려주었다({삼국 간섭})."}, {"h": "동아시아의 국민 국가 건설 운동", "s": "일본이 제국주의의 길로 들어서다", "t": "러시아가 한반도에서 영향력을 확대하자 일본은 {러일} 전쟁을 일으켰고, {포츠머스} 조약으로 만주와 한반도에 대한 {독점적*/제한적}인 지위를 인정받았다."}, {"h": "동아시아의 국민 국가 건설 운동", "s": "일본이 제국주의의 길로 들어서다", "t": "일본은 {한일 병합} 조약을 체결하여 대한 제국을 식민지로 삼았다({1910})."}, {"h": "동아시아의 국민 국가 건설 운동", "s": "일본이 제국주의의 길로 들어서다", "img": "f08", "lines": ["배상금의 대부분을 {군비 확장}에 사용 (군비 확장비 {62.7}%)", "▲ 청일 전쟁 배상금의 사용"]}, {"h": "전쟁 범죄에 맞선 평화 유지 노력", "s": "대량 학살이 자행되다", "t": "제2차 세계 대전 중에는 대량 살상 무기와 {무차별 공습}으로 수많은 사람이 목숨을 잃었다."}, {"h": "전쟁 범죄에 맞선 평화 유지 노력", "s": "대량 학살이 자행되다", "t": "독일의 {나치스}는 {유대인}을 대상으로 {홀로코스트}를 일으켰다."}, {"h": "전쟁 범죄에 맞선 평화 유지 노력", "s": "대량 학살이 자행되다", "t": "폴란드의 {아우슈비츠} 수용소를 비롯하여 유럽 각지의 수용소에서 학살한 유대인은 약 {600}만 명이 넘는다."}, {"h": "전쟁 범죄에 맞선 평화 유지 노력", "s": "대량 학살이 자행되다", "t": "집단 학살의 대상에는 {슬라브}인, {집시} 등 소수 민족과 {장애인}, 정치범, 공산주의자 등이 포함되었다."}, {"h": "전쟁 범죄에 맞선 평화 유지 노력", "s": "대량 학살이 자행되다", "t": "일본은 중일 전쟁 당시 {난징}을 점령한 후 민간인 및 부녀자를 폭행하고 학살하였다({난징 대학살}, {1937})."}, {"h": "전쟁 범죄에 맞선 평화 유지 노력", "s": "대량 학살이 자행되다", "img": "f09", "lines": ["위치: {폴란드}", "현재: {홀로코스트} 박물관", "▲ 아우슈비츠 수용소 입구"]}, {"h": "전쟁 범죄에 맞선 평화 유지 노력", "s": "인권 침해가 일어나다", "t": "독일의 나치스는 {폴란드}를 점령한 후 그곳에 살던 주민을 {추방}하였다."}, {"h": "전쟁 범죄에 맞선 평화 유지 노력", "s": "인권 침해가 일어나다", "t": "{소련*/일본}은 극동 지역에 거주하는 {한국인}을 비롯하여 여러 소수 민족을 {중앙아시아}로 강제 이주시켰다."}, {"h": "전쟁 범죄에 맞선 평화 유지 노력", "s": "인권 침해가 일어나다", "t": "일본은 식민지의 물자를 {수탈}하고 전쟁 수행을 위해 주민들을 {강제 동원}하였다."}, {"h": "전쟁 범죄에 맞선 평화 유지 노력", "s": "인권 침해가 일어나다", "t": "일부 한국인은 군인으로 끌려가거나 {하시마}와 같은 열악한 장소에서 강제 {징용}에 시달렸다."}, {"h": "전쟁 범죄에 맞선 평화 유지 노력", "s": "인권 침해가 일어나다", "t": "일본은 한국, 중국, 인도네시아 등에서 여성들을 강제로 끌고 가 {일본군 ʻ위안부’}의 삶을 강요하였다."}, {"h": "전쟁 범죄에 맞선 평화 유지 노력", "s": "인권 침해가 일어나다", "t": "일본은 {731}부대를 설립하여 살아 있는 사람을 대상으로 {생체} 실험과 {세균} 실험을 자행하였다."}, {"h": "전쟁 범죄에 맞선 평화 유지 노력", "s": "인권 침해가 일어나다", "t": "독일도 수용소에 갇힌 {유대인}들을 대상으로 인체 실험을 시행하였다."}, {"h": "전쟁 범죄에 맞선 평화 유지 노력", "s": "인권 침해가 일어나다", "img": "f10", "lines": ["{나가사키} 앞바다의 섬", "{해저 탄광}에서 많은 한국인이 강제 노동", "▲ 하시마(군함도)"]}, {"h": "전쟁 범죄에 맞선 평화 유지 노력", "s": "국제 연합이 창설되다", "t": "제1차 세계 대전 이후 {국제 연맹}이 창설되었으나 국제 분쟁을 막기 위한 {강제력}을 갖추지 못했다."}, {"h": "전쟁 범죄에 맞선 평화 유지 노력", "s": "국제 연합이 창설되다", "t": "주요 국가들은 {워싱턴} 회의 등을 통해 {군비 축소}를 약속했지만 전쟁을 막지는 못하였다."}, {"h": "전쟁 범죄에 맞선 평화 유지 노력", "s": "국제 연합이 창설되다", "t": "제2차 세계 대전 중 영국과 미국은 평화 원칙이 담긴 {대서양 헌장}을 발표하였다({1941})."}, {"h": "전쟁 범죄에 맞선 평화 유지 노력", "s": "국제 연합이 창설되다", "t": "{카이로} 회담(미국, 영국, {중국}): 대일전 협력 논의, 한국 독립을 {최초로*/재확인하여} 약속"}, {"h": "전쟁 범죄에 맞선 평화 유지 노력", "s": "국제 연합이 창설되다", "t": "{얄타} 회담(미국, 영국, 소련): 전후 독일 처리 논의, {소련}의 대일전 참전 결정"}, {"h": "전쟁 범죄에 맞선 평화 유지 노력", "s": "국제 연합이 창설되다", "t": "{포츠담} 회담(미국, 영국, 소련): 전후 문제 논의, 한국 독립 {재확인}, 일본의 항복 촉구"}, {"h": "전쟁 범죄에 맞선 평화 유지 노력", "s": "국제 연합이 창설되다", "t": "{1945}년에 세계 평화 유지를 위한 새로운 국제기구인 {국제 연합}(UN)이 설립되었다."}, {"h": "전쟁 범죄에 맞선 평화 유지 노력", "s": "국제 연합이 창설되다", "t": "국제 연합은 국제 분쟁의 조정과 중재를 위해 {안전 보장 이사회}를 두었으며, 그 결정에 따라 {국제 연합군}(유엔군)을 파견하는 권한도 갖추었다."}, {"h": "전쟁 범죄에 맞선 평화 유지 노력", "s": "국제 연합이 창설되다", "t": "「{국제 연합 헌장}」에는 다시는 전쟁으로 불행을 겪는 일이 없어야 한다는 선언과 {인권}과 {자유}를 위해 노력해야 한다는 내용이 담겼다."}, {"h": "전쟁 범죄에 맞선 평화 유지 노력", "s": "국제 연합이 창설되다", "img": "f11", "lines": ["국제 평화와 안전 유지의 일차적 책임: {안전 보장 이사회}", "▲ 국제 연합 조직도"]}, {"h": "전쟁 범죄에 맞선 평화 유지 노력", "s": "전쟁 범죄를 단죄하고 평화를 추구하다", "t": "독일 {뉘른베르크}와 일본 {도쿄}에서 국제 군사 재판이 열렸다."}, {"h": "전쟁 범죄에 맞선 평화 유지 노력", "s": "전쟁 범죄를 단죄하고 평화를 추구하다", "t": "뉘른베르크 재판에서는 민간인을 대상으로 한 비인간적 행위가 {인륜에 반한 죄}로 규정되었다."}, {"h": "전쟁 범죄에 맞선 평화 유지 노력", "s": "전쟁 범죄를 단죄하고 평화를 추구하다", "t": "뉘른베르크 재판에서 {괴링}, 헤스 등 나치스 지도자들이 처벌받았다."}, {"h": "전쟁 범죄에 맞선 평화 유지 노력", "s": "전쟁 범죄를 단죄하고 평화를 추구하다", "t": "도쿄 재판에서 {도조 히데키}를 비롯한 {7}명이 사형 판결을 받았으나, 종신형·금고형을 받은 사람 중 상당수가 {일찍 석방*/끝까지 수감}되었다."}, {"h": "전쟁 범죄에 맞선 평화 유지 노력", "s": "전쟁 범죄를 단죄하고 평화를 추구하다", "t": "국제 연합은 {1948}년 유엔 {총회}에서 「{세계 인권 선언}」을 채택하였다."}, {"h": "전쟁 범죄에 맞선 평화 유지 노력", "s": "전쟁 범죄를 단죄하고 평화를 추구하다", "t": "선언에는 {인종}, {피부색}, {성별}에 관계없는 평등의 중요성과 인권이 강조되어 있다."}, {"h": "전쟁 범죄에 맞선 평화 유지 노력", "s": "전쟁 범죄를 단죄하고 평화를 추구하다", "t": "서독의 {브란트} 총리는 {동방} 정책을 추진하고, {바르샤바}의 유대인 희생자 추모비 앞에 무릎을 꿇고 사죄하였다."}, {"h": "전쟁 범죄에 맞선 평화 유지 노력", "s": "전쟁 범죄를 단죄하고 평화를 추구하다", "t": "프랑스·독일 청소년 의회가 {엘리제} 조약 40주년을 맞아 제안하여 {독일 프랑스 공동 역사 교과서}가 탄생하였다({2006})."}, {"h": "전쟁 범죄에 맞선 평화 유지 노력", "s": "전쟁 범죄를 단죄하고 평화를 추구하다", "t": "2005년 유엔은 아우슈비츠 해방일인 {1}월 {27}일을 ʻ국제 홀로코스트 희생자 추모의 날’로 정했다."}, {"h": "전쟁 범죄에 맞선 평화 유지 노력", "s": "전쟁 범죄를 단죄하고 평화를 추구하다", "t": "일본의 일부 정치인들은 전범이 합사된 {야스쿠니} 신사를 참배하는 등 논란을 일으키고 있다."}, {"h": "전쟁 범죄에 맞선 평화 유지 노력", "s": "전쟁 범죄를 단죄하고 평화를 추구하다", "img": "f12", "lines": ["서독 총리의 {무릎} 꿇은 사죄 → 독일 {통일}의 원동력", "▲ 브란트 총리의 사죄(1970)"]}, {"h": "전쟁 범죄에 맞선 평화 유지 노력", "s": "일본군 ʻ위안부’", "t": "일본군은 {아시아·태평양} 각지의 점령지와 식민지에서 여성들을 일본군 ʻ위안부’로 강제 동원하였다."}, {"h": "전쟁 범죄에 맞선 평화 유지 노력", "s": "일본군 ʻ위안부’", "t": "일본군 ʻ위안부’ 문제는 {한국만의 문제가 아니다*/한국만의 문제이다}."}, {"h": "전쟁 범죄에 맞선 평화 유지 노력", "s": "일본군 ʻ위안부’", "t": "{1991}년 8월 {김학순} 할머니가 “나는 일본군 ʻ위안부’였다.”라고 처음으로 밝혔다 → {8}월 {14}일 = 일본군 ʻ위안부’ 피해자 기림의 날"}, {"h": "전쟁 범죄에 맞선 평화 유지 노력", "s": "일본군 ʻ위안부’", "t": "{얀 루프 오헤른}은 네덜란드계 호주인 피해자로, 2007년 미국 연방 의회 청문회에서 증언하였다."}, {"h": "전쟁 범죄에 맞선 평화 유지 노력", "s": "일본군 ʻ위안부’", "t": "{리지샹} 위안소 유적 진열관은 중국 {난징}에 있으며, 고(故) {박영심} 할머니가 수난을 당했던 장소로 알려져 있다."}, {"h": "전쟁 범죄에 맞선 평화 유지 노력", "s": "일본군 ʻ위안부’", "t": "{평화의 소녀상}은 일본군 ʻ위안부’ 문제에 대한 사죄를 요구하는 {시민 단체}의 주도로 만들어졌다."}, {"h": "전쟁 범죄에 맞선 평화 유지 노력", "s": "일본군 ʻ위안부’", "img": "f13", "lines": ["일본군 {점령지} 곳곳에 위안소 설치", "▲ 동아시아에 일본군 위안소가 설치되었던 지역"]}, {"h": "한눈에 보는 연표", "s": "연표", "t": "1840 · {제1차 아편 전쟁} → 난징 조약"}, {"h": "한눈에 보는 연표", "s": "연표", "t": "1851 · {태평천국} 운동"}, {"h": "한눈에 보는 연표", "s": "연표", "t": "1854 · {미일 화친} 조약"}, {"h": "한눈에 보는 연표", "s": "연표", "t": "1856 · {제2차 아편 전쟁}"}, {"h": "한눈에 보는 연표", "s": "연표", "t": "1861 · {양무}운동"}, {"h": "한눈에 보는 연표", "s": "연표", "t": "1868 · {메이지} 정부 수립"}, {"h": "한눈에 보는 연표", "s": "연표", "t": "1894~1895 · {청일} 전쟁 → 시모노세키 조약"}, {"h": "한눈에 보는 연표", "s": "연표", "t": "1898 · {변법자강} 운동"}, {"h": "한눈에 보는 연표", "s": "연표", "t": "1899 · {의화단} 운동"}, {"h": "한눈에 보는 연표", "s": "연표", "t": "1904~1905 · {러일} 전쟁 → 포츠머스 조약"}, {"h": "한눈에 보는 연표", "s": "연표", "t": "1905 · 쑨원, {삼민주의} 주장"}, {"h": "한눈에 보는 연표", "s": "연표", "t": "1910 · {한일 병합}"}, {"h": "한눈에 보는 연표", "s": "연표", "t": "1911 · {신해혁명}"}, {"h": "한눈에 보는 연표", "s": "연표", "t": "1912 · {중화민국} 수립"}, {"h": "한눈에 보는 연표", "s": "연표", "t": "1921 · {워싱턴} 회의"}, {"h": "한눈에 보는 연표", "s": "연표", "t": "1937 · {난징 대학살}"}, {"h": "한눈에 보는 연표", "s": "연표", "t": "1941 · {대서양 헌장}"}, {"h": "한눈에 보는 연표", "s": "연표", "t": "1943 · {카이로} 회담"}, {"h": "한눈에 보는 연표", "s": "연표", "t": "1945 · {얄타}·포츠담 회담, {국제 연합} 창설, 뉘른베르크 재판"}, {"h": "한눈에 보는 연표", "s": "연표", "t": "1946 · {극동 국제 군사 재판}"}, {"h": "한눈에 보는 연표", "s": "연표", "t": "1948 · {세계 인권 선언}"}, {"h": "한눈에 보는 연표", "s": "연표", "t": "1970 · {브란트} 총리의 사죄"}, {"h": "한눈에 보는 연표", "s": "연표", "t": "1991 · {김학순} 할머니 증언"}, {"h": "한눈에 보는 연표", "s": "연표", "t": "2006 · 독일 프랑스 {공동 역사 교과서}"}];
+const SECS=[...new Set(DATA.map(d=>d.h))];
+const ROM=['Ⅰ','Ⅱ','Ⅲ','Ⅳ','Ⅴ'];
+const KEY='ms-hist2-donga-note-v1';
+let st={done:{}};try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.done)st=s}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+let section='0',showAll=false,hideDone=false;
+$('sec').innerHTML=SECS.map((s,i)=>'<option value="'+i+'">'+(i<SECS.length-1?ROM[i]+'. ':'')+s+'</option>').join('');
+function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function mk(t){
+  return esc(t).replace(/\{(.+?)\}/g,(m,x)=>{
+    if(x.includes('/')){
+      return '<span class="pick">( '+x.split('/').map(o=>{const ok=o.endsWith('*');o=o.replace(/\*$/,'');return '<button class="op'+(showAll&&ok?' right':'')+'" data-ok="'+(ok?1:0)+'">'+o+'</button>'}).join('<i>/</i>')+' )</span>';
+    }
+    return '<button class="bl'+(showAll?' open':'')+'" style="min-width:'+Math.max(2.5,x.length*0.95)+'em"><span>'+x+'</span></button>';
+  }).replace(/_(.+?)_/g,'<u>$1</u>');
+}
+function render(){
+  const items=DATA.map((d,i)=>[d,i]).filter(([d])=>d.h===SECS[+section]);
+  const nd=items.filter(([d,i])=>st.done[i]).length;
+  $('score').innerHTML='<span>외운 문장</span><strong>'+nd+'/'+items.length+'</strong>';
+  $('bar').style.width=(items.length?nd/items.length*100:0)+'%';
+  let h='',cur='',n=0;
+  items.forEach(([d,i])=>{
+    if(hideDone&&st.done[i])return;
+    if(d.s!==cur){cur=d.s;n=0;h+='<h3 class="sh">'+esc(d.s)+'</h3>'}
+    n++;
+    h+='<article class="it'+(st.done[i]?' dn':'')+'"><div class="ih"><span class="nn">'+n+'</span><button class="chk" data-i="'+i+'" aria-pressed="'+(st.done[i]?'true':'false')+'">'+(st.done[i]?'외웠어요 ✓':'외웠어요')+'</button></div>';
+    if(d.img)h+='<img src="img/'+d.img+'.jpg" alt="">'+d.lines.map(l=>'<p>'+mk(l)+'</p>').join('');
+    else h+='<p>'+mk(d.t)+'</p>';
+    h+='</article>';
+  });
+  if(!h)h='<div class="empty">이 단원의 문장을 모두 외웠어요! 👏<br>‘외운 문장 숨기기’를 끄면 다시 볼 수 있어요.</div>';
+  $('list').innerHTML=h;
+}
+$('list').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.classList.contains('bl'))b.classList.toggle('open');
+  else if(b.classList.contains('op')){b.classList.add(b.dataset.ok==='1'?'right':'bad');if(b.dataset.ok!=='1')setTimeout(()=>b.classList.remove('bad'),900)}
+  else if(b.classList.contains('chk')){const i=b.dataset.i;if(st.done[i])delete st.done[i];else st.done[i]=1;save();render()}
+});
+$('sec').onchange=e=>{section=e.target.value;window.scrollTo({top:0});render()};
+$('all').onclick=e=>{showAll=!showAll;e.currentTarget.setAttribute('aria-pressed',showAll);e.currentTarget.textContent=showAll?'모두 가리기':'정답 모두 보기';render()};
+$('hide').onclick=e=>{hideDone=!hideDone;e.currentTarget.setAttribute('aria-pressed',hideDone);render()};
+let armed=false;
+$('reset').onclick=e=>{const t=e.currentTarget;if(!armed){armed=true;t.textContent='한 번 더 누르면 초기화';setTimeout(()=>{armed=false;t.textContent='기록 초기화'},2500);return}
+ st={done:{}};save();armed=false;t.textContent='기록 초기화';render()};
+render();
+</script>
+<script>
+(function(){
+const H=1418297543,K='ms-hist2-donga-note-gate';
+const hash=s=>{let h=5381;for(const c of s.trim().toLowerCase())h=((h*33)^c.charCodeAt(0))>>>0;return h};
+const g=document.getElementById('gate');
+let ok=false;try{ok=localStorage.getItem(K)===String(H)}catch(e){}
+if(ok){g.hidden=true;return}
+const M={'ㅂ':'q','ㅈ':'w','ㄷ':'e','ㄱ':'r','ㅅ':'t','ㅛ':'y','ㅕ':'u','ㅑ':'i','ㅐ':'o','ㅔ':'p','ㅁ':'a','ㄴ':'s','ㅇ':'d','ㄹ':'f','ㅎ':'g','ㅗ':'h','ㅓ':'j','ㅏ':'k','ㅣ':'l','ㅋ':'z','ㅌ':'x','ㅊ':'c','ㅍ':'v','ㅠ':'b','ㅜ':'n','ㅡ':'m'};
+const norm=s=>[...String(s).replace(/\s+/g,'')].map(c=>M[c]||c).join('');
+const tryIn=()=>{const v=document.getElementById('gc').value;
+ if(hash(norm(v))===H||hash(v)===H){try{localStorage.setItem(K,String(H))}catch(e){} g.hidden=true}
+ else document.getElementById('ge').textContent='코드가 맞지 않아요. 영문 자판으로 입력했는지 확인해 주세요.'};
+document.getElementById('gb').addEventListener('click',tryIn);
+document.getElementById('gc').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();tryIn()}});
+document.getElementById('gf').addEventListener('submit',e=>{e.preventDefault();tryIn()});
+})();
+</script>
+<script>window.EXAM_CFG={"app": "역사② Ⅴ-3·Ⅵ-2 동아시아·평화 암기 노트", "sets": [{"label": "빈칸", "type": "note", "v": "DATA"}]}</script><script src="../lib/exam.js?v=2"></script>
+</body></html>
