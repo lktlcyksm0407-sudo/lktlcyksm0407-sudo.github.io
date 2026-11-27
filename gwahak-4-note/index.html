@@ -1,0 +1,198 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>세계 문제와 미래 사회 4주차</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+:root{
+  --band:#1C2747; --band-ink:#FFFFFF; --band-soft:rgba(255,255,255,.14);
+  --bg:#F2F4F9; --surface:#FFFFFF; --ink:#16203A; --muted:#6A7389; --line:#E1E5EE;
+  --o:#2563EB; --o-soft:#E6EEFF; --x:#E0453A; --x-soft:#FDEBEA; --gold:#F5B731;
+  --display:"Black Han Sans","Noto Sans KR",sans-serif;
+  --sans:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --shadow:0 10px 30px rgba(22,32,58,.10),0 2px 6px rgba(22,32,58,.06);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --band:#141B30; --band-soft:rgba(255,255,255,.10);
+  --bg:#0E1322; --surface:#1A2238; --ink:#EEF1F8; --muted:#9AA3B8; --line:#2A3350;
+  --o:#6E9BFF; --o-soft:#1D2B52; --x:#FF7A70; --x-soft:#45201F; --gold:#F5C451;
+  --shadow:0 10px 30px rgba(0,0,0,.35); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --band:#141B30; --band-soft:rgba(255,255,255,.10);
+  --bg:#0E1322; --surface:#1A2238; --ink:#EEF1F8; --muted:#9AA3B8; --line:#2A3350;
+  --o:#6E9BFF; --o-soft:#1D2B52; --x:#FF7A70; --x-soft:#45201F; --gold:#F5C451;
+  --shadow:0 10px 30px rgba(0,0,0,.35); color-scheme:dark}
+html,body{min-height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-tap-highlight-color:transparent;letter-spacing:-.01em}
+:root{padding-bottom:env(safe-area-inset-bottom,0px)}
+[hidden]{display:none!important}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--band)}
+.band{background:var(--band);color:var(--band-ink);padding-bottom:64px}
+.wrap{max-width:620px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));box-sizing:border-box}
+.band .wrap{padding-block:18px 0;display:flex;flex-direction:column;gap:16px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:12px;min-width:0}
+.badge{flex:0 0 auto;width:48px;height:48px;border-radius:14px;background:var(--surface);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:17px;line-height:1;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.badge b{color:var(--o);font-weight:400}.badge i{color:var(--x);font-style:normal}
+.logo small{display:block;font-size:12px;opacity:.75;font-weight:500;letter-spacing:.02em}
+.logo h1{margin:2px 0 0;font-family:var(--display);font-weight:400;font-size:clamp(19px,5.4vw,24px);letter-spacing:0;line-height:1.15}
+.score{flex:0 0 auto;text-align:center;background:var(--band-soft);border-radius:14px;padding:8px 12px;min-width:64px;font-variant-numeric:tabular-nums}
+.score span{display:block;font-size:11px;opacity:.8}
+.score strong{display:block;font-size:20px;font-weight:900;line-height:1.2}
+.controls{display:flex;gap:8px;flex-wrap:wrap}
+select,.chip{font:inherit;font-size:14px;font-weight:500;color:var(--band-ink);background:var(--band-soft);border:1px solid transparent;border-radius:999px;padding:9px 14px;min-height:40px;-webkit-appearance:none;appearance:none}
+select{flex:1 1 150px;min-width:0;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px;background-repeat:no-repeat}
+select option{color:#16203A;background:#fff}
+.chip{cursor:pointer;flex:0 0 auto}
+.chip[aria-pressed="true"]{background:var(--gold);color:#1C2747}
+.progress{height:6px;background:var(--band-soft);border-radius:6px;overflow:hidden}
+.progress span{display:block;height:100%;background:var(--gold);width:0;border-radius:6px;transition:width .3s}
+main.wrap{margin-top:-48px;display:flex;flex-direction:column;gap:16px;padding-block:0 24px}
+.card{background:var(--surface);border-radius:24px;padding:24px 22px 22px;display:flex;flex-direction:column;gap:16px;min-height:280px;box-shadow:var(--shadow)}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.no{font-family:var(--display);font-size:22px;color:var(--ink);letter-spacing:0}
+.no em{font-style:normal;font-size:13px;font-family:var(--sans);font-weight:700;color:var(--muted);margin-left:4px}
+.tag{background:var(--bg);border-radius:999px;padding:5px 11px;font-weight:500;font-size:12px;max-width:60%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.q{font-size:clamp(19px,5.1vw,22px);font-weight:500;line-height:1.7;margin:0;word-break:keep-all;overflow-wrap:anywhere}
+.result{margin-top:auto;border-radius:18px;padding:16px;display:flex;gap:14px;align-items:flex-start;animation:pop .28s ease-out}
+.result[data-k="O"]{background:var(--o-soft)} .result[data-k="X"]{background:var(--x-soft)}
+@keyframes pop{from{transform:translateY(8px);opacity:.4}to{transform:none;opacity:1}}
+.mark{flex:0 0 auto;width:52px;height:52px;display:grid;place-items:center;font-family:var(--display);font-size:30px;border-radius:50%;color:#fff;animation:stamp .35s cubic-bezier(.3,1.6,.5,1)}
+.result[data-k="O"] .mark{background:var(--o)} .result[data-k="X"] .mark{background:var(--x)}
+@keyframes stamp{from{transform:scale(.4) rotate(-20deg)}to{transform:none}}
+.verdict{font-weight:900;font-size:16px;margin:3px 0 6px}
+.verdict.ok{color:var(--o)} .verdict.no{color:var(--x)}
+.exp{font-size:15.5px;line-height:1.7;margin:0;word-break:keep-all;overflow-wrap:anywhere}
+.pad{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pad button{font-family:var(--display);font-size:52px;line-height:1;cursor:pointer;border:none;border-radius:24px;min-height:104px;color:#fff;box-shadow:var(--shadow);transition:transform .1s}
+#bO{background:var(--o)} #bX{background:var(--x)}
+.pad button:active{transform:scale(.96)}
+.next{width:100%;font:inherit;font-size:18px;font-weight:700;cursor:pointer;border:none;border-radius:20px;min-height:66px;background:var(--band);color:#fff;box-shadow:var(--shadow)}
+:root[data-theme="dark"] .next{background:var(--gold);color:#1C2747}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .next{background:var(--gold);color:#1C2747}}
+.nav{display:flex;justify-content:space-between;gap:10px}
+.nav button{font:inherit;font-size:14px;font-weight:500;background:none;border:none;color:var(--muted);padding:8px 4px;cursor:pointer}
+.nav button:disabled{opacity:.35}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.done{text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;flex:1}
+.done .big{font-family:var(--display);font-size:54px;font-variant-numeric:tabular-nums}
+.done p{margin:0;color:var(--muted)}
+.done .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.done .chip{background:var(--band);color:#fff}
+footer{font-size:12px;color:var(--muted);text-align:center}
+.gate{position:fixed;inset:0;background:var(--band);display:flex;align-items:center;justify-content:center;z-index:20;padding:24px}
+.gate form{background:var(--surface);color:var(--ink);border-radius:24px;padding:30px 24px;width:100%;max-width:360px;display:flex;flex-direction:column;gap:14px;box-sizing:border-box;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.gate .badge{width:56px;height:56px;font-size:24px;background:var(--bg);box-shadow:none}
+.gate h2{margin:0;font-family:var(--display);font-weight:400;font-size:24px}
+.gate p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+.gate input{font:inherit;font-size:18px;padding:14px 16px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}
+.gate input:focus{border-color:var(--o);outline:none}
+.gate button{font:inherit;font-size:17px;font-weight:700;padding:15px;border-radius:14px;border:none;background:var(--o);color:#fff;cursor:pointer}
+.gate .err{color:var(--x);font-size:13px;min-height:1em}
+.sh{margin:6px 0 0;font-size:15.5px;font-weight:900;color:var(--ink);background:var(--surface);border-left:5px solid var(--gold);border-radius:12px;padding:9px 14px;box-shadow:var(--shadow)}
+.it{background:var(--surface);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow);font-size:16px;line-height:2.05;word-break:keep-all;overflow-wrap:anywhere}
+.it.dn{opacity:.6}
+.it p{margin:2px 0}.it img{display:block;max-width:100%;max-height:260px;margin:4px auto 6px;border-radius:8px}
+.ih{display:flex;justify-content:space-between;align-items:center;line-height:1.3;margin-bottom:4px}
+.nn{font-family:var(--display);font-size:18px;color:var(--muted)}
+.chk{font:inherit;font-size:12.5px;border:1.5px solid var(--line);background:none;color:var(--muted);border-radius:999px;padding:4px 10px;cursor:pointer}
+.chk[aria-pressed="true"]{background:var(--o);border-color:var(--o);color:#fff}
+.bl{max-width:100%;white-space:normal;font:inherit;font-weight:700;display:inline-block;vertical-align:baseline;border:none;border-bottom:2.5px solid var(--o);background:var(--o-soft);border-radius:6px 6px 0 0;padding:0 6px;margin:0 2px;line-height:1.5;cursor:pointer;color:transparent;min-height:1.5em}
+.bl span{visibility:hidden}.bl.open{color:var(--x);background:var(--x-soft);border-bottom-color:var(--x)}.bl.open span{visibility:visible}
+.pick{white-space:normal}.pick i{font-style:normal;color:var(--muted);margin:0 2px}
+.op{font:inherit;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:0 7px;line-height:1.55;cursor:pointer;margin:0 1px}
+.op.right{background:var(--o);border-color:var(--o);color:#fff;font-weight:700}.op.bad{background:var(--x);border-color:var(--x);color:#fff}
+.tw{overflow-x:auto;margin:4px 0}.tw table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7}.tw th,.tw td{border:1px solid var(--line);padding:6px 8px;vertical-align:top}.tw th{background:var(--bg);white-space:nowrap}
+.empty{text-align:center;color:var(--muted);padding:30px 10px;line-height:1.8;background:var(--surface);border-radius:18px}
+.tip{font-size:12.5px;opacity:.85;margin:0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.it td:first-child,.it th:first-child{min-width:4.4em;word-break:keep-all}</style></head><body>
+<div class="gate" id="gate"><form id="gf"><div class="badge" aria-hidden="true"><b>빈</b><i>칸</i></div><h2>세계 문제와 미래 사회 4주차</h2><p>이경태T 수강생 전용이에요.<br>선생님께 받은 입장 코드를 입력하세요.</p><input id="gc" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="latin" placeholder="입장 코드" aria-label="입장 코드"><div class="err" id="ge"></div><button type="button" id="gb">입장하기</button></form></div>
+<div class="band"><div class="wrap">
+  <div class="top">
+    <div class="logo"><div class="badge" aria-hidden="true"><b>빈</b><i>칸</i></div><div><small>이경태T · 암기 노트 빈칸</small><h1>세계 문제와 미래 사회 4주차</h1></div></div>
+    <div class="score" id="score"></div>
+  </div>
+  <div class="controls">
+    <select id="sec" aria-label="단원 선택"></select>
+    <button class="chip" id="all" aria-pressed="false">정답 모두 보기</button>
+    <button class="chip" id="hide" aria-pressed="false">외운 문장 숨기기</button>
+  </div>
+  <div class="progress"><span id="bar"></span></div><p class="tip">빈칸을 누르면 정답이 보여요 · ( A / B )는 맞는 쪽을 눌러 보세요</p>
+</div></div>
+<main class="wrap">
+  <section id="list" style="display:flex;flex-direction:column;gap:12px"></section>
+  <div class="nav"><span></span><button id="reset">기록 초기화</button></div>
+  <footer>26 한영외고 2학년 2학기 기말고사 대비 · 한터&amp;SNT</footer>
+</main>
+<script>
+const DATA = [{"t": "1. 과학 기술의 발전과 적용 과정에서 {윤리} 문제, {인권 침해} 문제, 각종 국제적 분쟁, 사회적 논쟁이 발생한다.", "h": "과학 기술의 발전과 가치 갈등 문제", "s": "과학 기술의 발전과 가치 갈등 문제"}, {"t": "2. 이를 해결하기 위한 제도적 노력과 논의는 아직 {부족한*/충분한} 상태이다.", "h": "과학 기술의 발전과 가치 갈등 문제", "s": "과학 기술의 발전과 가치 갈등 문제"}, {"t": "3. 사례 : 유전자 변형 작물인 {GMO}의 안전성 논란, 미국산 수입 쇠고기의 {광우병} 안전성 논란", "h": "과학 기술의 발전과 가치 갈등 문제", "s": "과학 기술의 발전과 가치 갈등 문제"}, {"t": "4. → 다양한 {국제 행위 주체}가 얽혀 있고, 과학 기술이 관련된 사회적 논쟁들은 쉽게 해결하기 {쉬움/어려움*}", "h": "과학 기술의 발전과 가치 갈등 문제", "s": "과학 기술의 발전과 가치 갈등 문제"}, {"t": "5. GMO 재배 비율(2007) : 콩 {64}%, 목화 {43}%, 옥수수 {24}%, 유채 {20}% → 재배 면적은 지속적으로 {증가*/감소}", "h": "과학 기술의 발전과 가치 갈등 문제", "s": "과학 기술의 발전과 가치 갈등 문제"}, {"t": "6. GM 식품이 불안하다 {75}%, 불안한 이유 : {안전성 미확인} 28, 안전과 정보 판단 어려워 23, 생각지 못할 악영향 22, 자손에 영향 12", "h": "과학 기술의 발전과 가치 갈등 문제", "s": "과학 기술의 발전과 가치 갈등 문제"}, {"t": "7. {유전자 변형 작물}(GMO) : {식량 증산}의 한 방편으로 유전자 조작 기술을 도입, 접목한 작물", "h": "과학 기술의 발전과 가치 갈등 문제", "s": "과학 기술의 발전과 가치 갈등 문제"}, {"t": "8. {1994}년 미국 {칼젠}사가 잘 물러지지 않는 {토마토}를 처음 상업화 → 1996년 몬산토사가 {대두*/옥수수}, 노바티스사가 {대두/옥수수*}를 상품화", "h": "과학 기술의 발전과 가치 갈등 문제", "s": "과학 기술의 발전과 가치 갈등 문제"}, {"t": "9. 안전성에 대한 논란 → 유전 공학 기술과 {윤리적} 문제가 대립하는 주제, 다양한 국제 행위 주체 관련", "h": "과학 기술의 발전과 가치 갈등 문제", "s": "과학 기술의 발전과 가치 갈등 문제"}, {"t": "1. 시민의 태도 : {성찰적} 태도", "h": "시민의 태도와 과학 기술 윤리", "s": "시민의 태도와 과학 기술 윤리"}, {"t": "2. 과학 기술에 대한 지식이 부족한 시민들은 전문가의 말을 {무비판적}으로 신뢰하기 쉽지만 이는 바람직한 시민의 태도가 {맞음/아님*}", "h": "시민의 태도와 과학 기술 윤리", "s": "시민의 태도와 과학 기술 윤리"}, {"t": "3. 이유 : 다양한 국제 쟁점에서 과학 기술 전문가들이 밝히는 견해가 {상반}된 경우가 종종 있기 때문 → 시민은 {비판적} 태도를 가지고 과학 기술의 영향과 의미, 윤리적 문제를 성찰", "h": "시민의 태도와 과학 기술 윤리", "s": "시민의 태도와 과학 기술 윤리"}, {"t": "4. 과학 기술 윤리 덕목 1) 연구에서의 {객관성} 유지 : 정직하게 주의를 기울여 연구했는지", "h": "시민의 태도와 과학 기술 윤리", "s": "시민의 태도와 과학 기술 윤리"}, {"t": "5. 4) 과학 기술자의 {사회적 책임} : 공공성에 반하는 연구 및 {군사} 연구 종사 문제, 사회 문제에 책임 있게 발언하고 {독립적인 조언} 제공", "h": "시민의 태도와 과학 기술 윤리", "s": "시민의 태도와 과학 기술 윤리"}, {"t": "6. 5) {생명 현상}을 다루는 과학 기술의 윤리 : 피실험자에게 정보를 충분히 제공하고 {동의}(informed consent), {실험동물}에 대한 주의와 배려", "h": "시민의 태도와 과학 기술 윤리", "s": "시민의 태도와 과학 기술 윤리"}, {"t": "7. 최○○ 교수(2003) : 민법의 {부계*/모계} 혈통주의가 생물학적으로 모순임을 증명 → {미토콘드리아}의 DNA는 온전히 {엄마}로부터 → 호주제 ‘{헌법 불합치}’ 결정 → 자료 1의 {객관성 유지/사회적 책임*}", "h": "시민의 태도와 과학 기술 윤리", "s": "시민의 태도와 과학 기술 윤리"}, {"t": "1. 과학 기술이 발전하였더라도 사실 문제를 {해석}하는 것은 여전히 {인간}의 몫 → 그로 인한 {분쟁} 발생", "h": "사실 문제의 해석과 분쟁", "s": "사실 문제의 해석과 분쟁"}, {"t": "2. 2009년 영국 이스트앵글리아 대학교 기후 연구소(CRU) 전자 우편 해킹 → 회의론자 ‘지구 온난화가 인간에 의한 것이라는 주장이 {과장}됐다’ → ‘{기후 게이트}’ 논란", "h": "사실 문제의 해석과 분쟁", "s": "사실 문제의 해석과 분쟁"}, {"t": "3. 히말라야 빙하가 {2035}년에 사라질 수 있다는 IPCC 보고서가 {과학 논문/잡지 기사*}를 인용 → 과학의 {신뢰} 문제", "h": "사실 문제의 해석과 분쟁", "s": "사실 문제의 해석과 분쟁"}, {"t": "4. 2010년 미국 과학자 {255}명이 ‘{사이언스}’에 성명 발표 → 지구 온난화의 ‘과학적 결론’은 {변한다/변하지 않는다*}", "h": "사실 문제의 해석과 분쟁", "s": "사실 문제의 해석과 분쟁"}, {"t": "5. 과학적 관점 : 지구 온난화는 {인간*/자연}이 일으킴 → {하키 스틱} 그래프(빙하, 산호초, 나이테) → 1900년대부터 기온 급상승", "h": "사실 문제의 해석과 분쟁", "s": "사실 문제의 해석과 분쟁"}, {"t": "6. 회의론적 관점 : {자연적인 주기} 현상 → {중세 온난화} 그래프 : {역사서} 기록 → 1000~1300년 온도 급증", "h": "사실 문제의 해석과 분쟁", "s": "사실 문제의 해석과 분쟁"}, {"t": "7. 두 그래프 차이의 원인 → 온도 {측정 방법}의 차이, 과학계는 대부분 {인간 초래설}에 찬성", "h": "사실 문제의 해석과 분쟁", "s": "사실 문제의 해석과 분쟁"}, {"t": "1. 의료 분야에서는 {줄기세포}를 이용한 치료 기술, {DNA}를 분석한 유전자 분야의 과학 기술 발달이 윤리적 문제를 불러일으킴", "h": "생명 과학 기술의 발전과 윤리적 쟁점", "s": "생명 과학 기술의 발전과 윤리적 쟁점"}, {"t": "2. {인간 복제} : 복제 인간 제조, 배아 줄기세포 → 쟁점 : 배아를 새로운 {생명의 싹}으로 볼 것인가?, 대체 장기 공급을 위한 죽음은 정당한가?", "h": "생명 과학 기술의 발전과 윤리적 쟁점", "s": "생명 과학 기술의 발전과 윤리적 쟁점"}, {"t": "3. {인간 유전자 정보의 해독} : 유전병 유전자, 생명 연장 → 쟁점 : 태아 검사, 심리적 부담, 유전 정보의 비밀, 소수 자본의 {독점}", "h": "생명 과학 기술의 발전과 윤리적 쟁점", "s": "생명 과학 기술의 발전과 윤리적 쟁점"}, {"t": "4. {유전자 조작·변형} : {생태계}에 미칠 악영향 증대, 돌연변이 생물종 → 쟁점 : GM 식품 장기 섭취의 위해", "h": "생명 과학 기술의 발전과 윤리적 쟁점", "s": "생명 과학 기술의 발전과 윤리적 쟁점"}, {"t": "5. {복합 기술} : 초기 배아를 ‘디자인’한 {맞춤 아기} → 쟁점 : 빈부 계층 간 생물학적 {적자생존}", "h": "생명 과학 기술의 발전과 윤리적 쟁점", "s": "생명 과학 기술의 발전과 윤리적 쟁점"}, {"t": "1. 국제적 윤리 지침 : {뉘른베르크} 강령(1946), {헬싱키} 선언(1964), 벨몬트 보고서(1979), ICH-GCP(1996), WHO IRS-SOP(2000)", "h": "과학 기술의 윤리적 사용에 대한 논의", "s": "과학 기술의 윤리적 사용에 대한 논의"}, {"t": "2. → 인간 {존엄성}을 고려하고 피검자의 {자율성}을 존중할 것을 요구", "h": "과학 기술의 윤리적 사용에 대한 논의", "s": "과학 기술의 윤리적 사용에 대한 논의"}, {"t": "3. 국내 법령 : 2003년 12월 제정, 2005년부터 효력 「{생명윤리 및 안전에 관한 법률}」", "h": "과학 기술의 윤리적 사용에 대한 논의", "s": "과학 기술의 윤리적 사용에 대한 논의"}, {"t": "1. 냉전 체제(20세기 후반) : 핵에너지, 우주 개발, 입자 가속기 → 과학 기술이 {정치}의 영향 → 정부의 {중앙 집중적}인 관리 체제", "h": "과학 기술과 정치·자본·네트워크", "s": "과학 기술과 정치·자본·네트워크"}, {"t": "2. 탈냉전 이후(21세기) : {정부/다국적 기업*} 주도 → 기업의 {자본}이 과학 기술에 큰 영향, {생명 공학} 분야도 예외 아님", "h": "과학 기술과 정치·자본·네트워크", "s": "과학 기술과 정치·자본·네트워크"}, {"t": "3. {맨해튼 프로젝트} : 제2차 세계 대전 중 미국 주도 + 영국·캐나다, {그로브스} 소장, 1942~1946", "h": "과학 기술과 정치·자본·네트워크", "s": "과학 기술과 정치·자본·네트워크"}, {"t": "4. 1945. 7. 16. {트리니티} 실험 → {리틀 보이*/팻 맨}(포신형) → 히로시마, {리틀 보이/팻 맨*}(내폭형) → 나가사키 → 핵 기술은 {정부} 주도", "h": "과학 기술과 정치·자본·네트워크", "s": "과학 기술과 정치·자본·네트워크"}, {"t": "5. {분산적} 네트워크 : 수많은 기술자 참여 → {해킹} 문제 / {중앙 집중적} 네트워크 : {2003}년 미국 대규모 정전", "h": "과학 기술과 정치·자본·네트워크", "s": "과학 기술과 정치·자본·네트워크"}, {"t": "1. {존 밀러} : {34}개국 성인, {31}개 상식 조사 → 과학 기술이 발달한 나라에서조차 {과학 문맹} 비율이 {높음*/낮음}", "h": "생명 존중을 바탕으로 한 과학 기술의 이용", "s": "생명 존중을 바탕으로 한 과학 기술의 이용"}, {"t": "2. 많은 사람들이 과학 기술에 {무관심} → 기본적인 {상식}의 함양과 비판적 {성찰} 필요", "h": "생명 존중을 바탕으로 한 과학 기술의 이용", "s": "생명 존중을 바탕으로 한 과학 기술의 이용"}, {"t": "3. 21세기 = 새로운 {생명 공학}의 시대 → 생명의 {본질}을 뒤흔듦", "h": "생명 존중을 바탕으로 한 과학 기술의 이용", "s": "생명 존중을 바탕으로 한 과학 기술의 이용"}, {"t": "4. {유전 공학} : 유전자 조작 / {생식 공학} : 동물과 인간의 생식 조작 / {생식 유전학} : 두 학문 융합", "h": "생명 존중을 바탕으로 한 과학 기술의 이용", "s": "생명 존중을 바탕으로 한 과학 기술의 이용"}, {"t": "5. 유전자 이식 : {같은/서로 다른*} 종 간의 유전자를 뒤섞는 것 → 이미 {상용화}되어 {형질 전환 동물}로 개량", "h": "생명 존중을 바탕으로 한 과학 기술의 이용", "s": "생명 존중을 바탕으로 한 과학 기술의 이용"}, {"t": "6. 문제점 : 인간과 동물의 {혼합}, 생명체가 하나의 {상품}으로 간주, {특허} 부여 → 인간의 {존엄성}과 가치에 대한 인식이 흔들림", "h": "생명 존중을 바탕으로 한 과학 기술의 이용", "s": "생명 존중을 바탕으로 한 과학 기술의 이용"}, {"t": "7. 2014년 ‘{RAG2}’ 유전자 제거 → {흉선} 발달 억제 → 면역 결핍 돼지 → 돼지는 인간과 매우 {유사한*/다른} 면역 체계", "h": "생명 존중을 바탕으로 한 과학 기술의 이용", "s": "생명 존중을 바탕으로 한 과학 기술의 이용"}, {"t": "1. {2003}년 4월 14일 인간 게놈 지도 발표, {99.99}% 정확도, {1990}년 시작 → 2003년 완료, {6}개국 국제 컨소시엄", "h": "인간 게놈 프로젝트와 유전자 가위", "s": "인간 게놈 프로젝트와 유전자 가위"}, {"t": "2. {프랜시스 콜린스} : “모든 인류에게 있어 중대한 선물”", "h": "인간 게놈 프로젝트와 유전자 가위", "s": "인간 게놈 프로젝트와 유전자 가위"}, {"t": "3. {유전자 가위} : 특정 염기 서열을 인식해 자르고 {편집} 또는 {교정}하는 기술 → 징크핑거 뉴클레이즈, {탈렌}, {크리스퍼}", "h": "인간 게놈 프로젝트와 유전자 가위", "s": "인간 게놈 프로젝트와 유전자 가위"}, {"t": "4. 규제를 줄여야 : 과도한 규제 → {국가 경쟁력} 훼손, 국내 생명 윤리법 포괄적 금지 → 한국은 {이중 규제}", "h": "인간 게놈 프로젝트와 유전자 가위", "s": "인간 게놈 프로젝트와 유전자 가위"}, {"t": "5. 규제를 강화해야 : {샌델} → ‘{운명*/선택}’의 영역에서 ‘{운명/선택*}’의 영역으로, 인류 공동체의 {연대감} 상실, 생명이 {목적}이 아닌 수단으로 전락", "h": "인간 게놈 프로젝트와 유전자 가위", "s": "인간 게놈 프로젝트와 유전자 가위"}, {"t": "1942~1946 : {맨해튼 프로젝트}", "h": "한눈에 보는 연표", "s": "한눈에 보는 연표"}, {"t": "1945 : {트리니티 실험, 히로시마·나가사키 투하}", "h": "한눈에 보는 연표", "s": "한눈에 보는 연표"}, {"t": "1946 : {뉘른베르크 강령}", "h": "한눈에 보는 연표", "s": "한눈에 보는 연표"}, {"t": "1964 : {헬싱키 선언}", "h": "한눈에 보는 연표", "s": "한눈에 보는 연표"}, {"t": "1979 : {벨몬트 보고서}", "h": "한눈에 보는 연표", "s": "한눈에 보는 연표"}, {"t": "1990 : {인간 게놈 프로젝트 시작}", "h": "한눈에 보는 연표", "s": "한눈에 보는 연표"}, {"t": "1994 : {칼젠사 GMO 토마토 상업화}", "h": "한눈에 보는 연표", "s": "한눈에 보는 연표"}, {"t": "2003 : {인간 게놈 지도 발표, 생명윤리법 제정, 미국 대정전}", "h": "한눈에 보는 연표", "s": "한눈에 보는 연표"}, {"t": "2009 : {기후 게이트}", "h": "한눈에 보는 연표", "s": "한눈에 보는 연표"}, {"t": "2010 : {미국 과학자 255명 성명}", "h": "한눈에 보는 연표", "s": "한눈에 보는 연표"}, {"t": "2014 : {RAG2 제거 면역 결핍 돼지}", "h": "한눈에 보는 연표", "s": "한눈에 보는 연표"}];
+const SECS=[...new Set(DATA.map(d=>d.h))];
+const ROM=['Ⅰ','Ⅱ','Ⅲ','Ⅳ','Ⅴ','Ⅵ','Ⅶ','Ⅷ','Ⅸ','Ⅹ','Ⅺ','Ⅻ'];
+const KEY='hy-world-future-w4-note-v1';
+let st={done:{}};try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.done)st=s}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+let section='0',showAll=false,hideDone=false;
+$('sec').innerHTML=SECS.map((s,i)=>'<option value="'+i+'">'+(i+1)+'. '+s+' ('+DATA.filter(d=>d.h===s).length+')</option>').join('');
+function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function mk(t){
+  return esc(t).replace(/\{(.+?)\}/g,(m,x)=>{
+    if(x.includes('/')){
+      return '<span class="pick">( '+x.split('/').map(o=>{const ok=o.endsWith('*');o=o.replace(/\*$/,'');return '<button class="op'+(showAll&&ok?' right':'')+'" data-ok="'+(ok?1:0)+'">'+o+'</button>'}).join('<i>/</i>')+' )</span>';
+    }
+    return '<button class="bl'+(showAll?' open':'')+'" style="min-width:'+Math.min(14,Math.max(2.5,x.length*0.95))+'em"><span>'+x+'</span></button>';
+  }).replace(/_(.+?)_/g,'<u>$1</u>').replace(/\n/g,'<br>').replace(/&lt;br&gt;/g,'<br>');
+}
+function render(){
+  const items=DATA.map((d,i)=>[d,i]).filter(([d])=>d.h===SECS[+section]);
+  const nd=items.filter(([d,i])=>st.done[i]).length;
+  $('score').innerHTML='<span>외운 문장</span><strong>'+nd+'/'+items.length+'</strong>';
+  $('bar').style.width=(items.length?nd/items.length*100:0)+'%';
+  let h='',cur='',n=0;
+  items.forEach(([d,i])=>{
+    if(hideDone&&st.done[i])return;
+    if(d.s!==cur){cur=d.s;n=0;h+='<h3 class="sh">'+esc(d.s)+'</h3>'}
+    n++;
+    const num=(d.pre||((d.t||'').match(/^(\d+)\./)||[])[0]||'');
+    h+='<article class="it'+(st.done[i]?' dn':'')+'"><div class="ih"><span class="nn">'+num+'</span><button class="chk" data-i="'+i+'" aria-pressed="'+(st.done[i]?'true':'false')+'">'+(st.done[i]?'외웠어요 ✓':'외웠어요')+'</button></div>';
+    if(d.img)h+='<img src="img/'+d.img+'.jpg" alt="">'+(d.lines||[]).map(l=>'<p>'+mk(l)+'</p>').join('');
+    else if(d.tbl)h+='<div class="tw"><table>'+d.tbl.map((r,ri)=>'<tr>'+r.map(c=>(ri===0&&!d.nh?'<th>':'<td>')+mk(c)+(ri===0&&!d.nh?'</th>':'</td>')).join('')+'</tr>').join('')+'</table></div>';
+    else h+='<p>'+mk(d.t.replace(/^\d+\.\s*/,''))+'</p>';
+    h+='</article>';
+  });
+  if(!h)h='<div class="empty">이 단원의 문장을 모두 외웠어요! 👏<br>‘외운 문장 숨기기’를 끄면 다시 볼 수 있어요.</div>';
+  $('list').innerHTML=h;
+}
+$('list').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.classList.contains('bl'))b.classList.toggle('open');
+  else if(b.classList.contains('op')){b.classList.add(b.dataset.ok==='1'?'right':'bad');if(b.dataset.ok!=='1')setTimeout(()=>b.classList.remove('bad'),900)}
+  else if(b.classList.contains('chk')){const i=b.dataset.i;if(st.done[i])delete st.done[i];else st.done[i]=1;save();render()}
+});
+$('sec').onchange=e=>{section=e.target.value;window.scrollTo({top:0});render()};
+$('all').onclick=e=>{showAll=!showAll;e.currentTarget.setAttribute('aria-pressed',showAll);e.currentTarget.textContent=showAll?'모두 가리기':'정답 모두 보기';render()};
+$('hide').onclick=e=>{hideDone=!hideDone;e.currentTarget.setAttribute('aria-pressed',hideDone);render()};
+let armed=false;
+$('reset').onclick=e=>{const t=e.currentTarget;if(!armed){armed=true;t.textContent='한 번 더 누르면 초기화';setTimeout(()=>{armed=false;t.textContent='기록 초기화'},2500);return}
+ st={done:{}};save();armed=false;t.textContent='기록 초기화';render()};
+render();
+</script>
+<script>
+(function(){
+const H=1418297543,K='hy-world-future-w4-note-gate';
+const hash=s=>{let h=5381;for(const c of s.trim().toLowerCase())h=((h*33)^c.charCodeAt(0))>>>0;return h};
+const g=document.getElementById('gate');
+let ok=false;try{ok=localStorage.getItem(K)===String(H)}catch(e){}
+if(ok){g.hidden=true;return}
+const M={'ㅂ':'q','ㅈ':'w','ㄷ':'e','ㄱ':'r','ㅅ':'t','ㅛ':'y','ㅕ':'u','ㅑ':'i','ㅐ':'o','ㅔ':'p','ㅁ':'a','ㄴ':'s','ㅇ':'d','ㄹ':'f','ㅎ':'g','ㅗ':'h','ㅓ':'j','ㅏ':'k','ㅣ':'l','ㅋ':'z','ㅌ':'x','ㅊ':'c','ㅍ':'v','ㅠ':'b','ㅜ':'n','ㅡ':'m'};
+const norm=s=>[...String(s).replace(/\s+/g,'')].map(c=>M[c]||c).join('');
+const tryIn=()=>{const v=document.getElementById('gc').value;
+ if(hash(norm(v))===H||hash(v)===H){try{localStorage.setItem(K,String(H))}catch(e){} g.hidden=true}
+ else document.getElementById('ge').textContent='코드가 맞지 않아요. 영문 자판으로 입력했는지 확인해 주세요.'};
+document.getElementById('gb').addEventListener('click',tryIn);
+document.getElementById('gc').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();tryIn()}});
+document.getElementById('gf').addEventListener('submit',e=>{e.preventDefault();tryIn()});
+})();
+</script>
+<script>window.EXAM_CFG={"app": "세계 문제와 미래 사회 4주차 암기 노트", "sets": [{"label": "빈칸", "type": "note", "v": "DATA"}]}</script><script src="../lib/exam.js?v=2"></script>
+</body></html>
